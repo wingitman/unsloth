@@ -5969,43 +5969,21 @@ const Composer: FC<{
   const activationMode = useVoiceSettingsStore((s) => s.activationMode);
   const wakePhrases = useVoiceSettingsStore((s) => s.wakePhrases);
   const idleMs = useVoiceSettingsStore((s) => s.idleMs);
-  const voiceGateRef = useRef<ReturnType<typeof createVoiceActivation> | null>(
-    null,
+  const voiceGateRef = useRef(
+    createVoiceActivation(activationMode, wakePhrases, idleMs),
   );
+  useEffect(() => {
+    voiceGateRef.current.dispose();
+    voiceGateRef.current = createVoiceActivation(
+      activationMode,
+      wakePhrases,
+      idleMs,
+    );
+  }, [activationMode, wakePhrases, idleMs]);
   useEffect(() => {
     if ((!talkOnce && !continuousVoice) || !isDictating) return;
     const session = dictationFor(composerIdentity);
-    if (!session?.armTurnEnd) return;
-    const gate = createVoiceActivation(activationMode, wakePhrases, idleMs);
-    voiceGateRef.current = gate;
-    const finish = () => {
-      const composer = aui.composer();
-      const text = composer.getState().text;
-      const base = dictationBaseTextRef.current ?? "";
-      const produced = text.startsWith(base) ? text.slice(base.length) : text;
-      const decision = gate.evaluate(produced.trim(), Date.now());
-      if (decision.kind === "accept") {
-        composer.setText(appendTranscript(base, decision.text));
-        sendAfterDictation();
-        return;
-      }
-      if (decision.kind === "armed") {
-        session.armTurnEnd?.(() => finish(), turnSilenceMs);
-        return;
-      }
-      composer.setText(base);
-      session.cancel?.();
-      if (continuousVoice) {
-        window.setTimeout(() => {
-          if (!dictationRecording()) startDictation();
-        }, 0);
-      }
-    };
-    const disarm = session.armTurnEnd(() => finish(), turnSilenceMs);
-    return () => {
-      disarm?.();
-      if (voiceGateRef.current === gate) voiceGateRef.current = null;
-    };
+    return session?.armTurnEnd?.(() => sendAfterDictation(), turnSilenceMs);
   }, [
     talkOnce,
     continuousVoice,
@@ -6013,21 +5991,16 @@ const Composer: FC<{
     composerIdentity,
     turnSilenceMs,
     sendAfterDictation,
-    activationMode,
-    wakePhrases,
-    idleMs,
-    aui,
-    startDictation,
   ]);
 
   useEffect(() => {
-    if (!continuousVoice) return;
+    if (!continuousVoice && activationMode === "continuous") return;
     return subscribeSpeechEnd(() => {
       if (!chatActive || dictationRecording()) return;
-      voiceGateRef.current?.replyFinished(Date.now());
+      voiceGateRef.current.replyFinished(Date.now());
       startDictation();
     });
-  }, [continuousVoice, chatActive, startDictation]);
+  }, [continuousVoice, activationMode, chatActive, startDictation]);
 
   const dictationBlocked = dictationSendBlocked({
     composerDisabled: Boolean(disabled),
@@ -6139,11 +6112,31 @@ const Composer: FC<{
       heldTextRef.current = null;
       return;
     }
+    const base = dictationBaseTextRef.current ?? "";
+    const produced = text.startsWith(base) ? text.slice(base.length) : text;
+    const decision = voiceGateRef.current.evaluate(produced.trim(), Date.now());
+    if (decision.kind !== "accept") {
+      sendAfterDictationRef.current = false;
+      heldTextRef.current = null;
+      aui.composer().setText(base);
+      if (
+        decision.kind === "armed" ||
+        continuousVoice ||
+        activationMode !== "continuous"
+      ) {
+        window.setTimeout(() => {
+          if (!dictationRecording()) startDictation();
+        }, 0);
+      }
+      return;
+    }
+    const sendText = appendTranscript(base, decision.text);
+    if (sendText !== text) aui.composer().setText(sendText);
     if (dictationBlocked) {
       // The hold lasts only for the transcript it was pressed for; an edit hands control back.
       if (heldTextRef.current === null) {
-        heldTextRef.current = text;
-      } else if (heldTextRef.current !== text) {
+        heldTextRef.current = sendText;
+      } else if (heldTextRef.current !== sendText) {
         sendAfterDictationRef.current = false;
         heldTextRef.current = null;
       }
@@ -6152,7 +6145,16 @@ const Composer: FC<{
     sendAfterDictationRef.current = false;
     heldTextRef.current = null;
     formRef.current?.requestSubmit();
-  }, [isDictating, aui, composerIdentity, dictationBlocked, composerText]);
+  }, [
+    isDictating,
+    aui,
+    composerIdentity,
+    dictationBlocked,
+    composerText,
+    activationMode,
+    continuousVoice,
+    startDictation,
+  ]);
 
   const stagingQuotesRef = useRef(false);
   const stageSelectionQuotes = useCallback((intent: ComposerSubmitIntent): boolean => {
