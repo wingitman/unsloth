@@ -728,6 +728,19 @@ export {
 export { subscribeDictationLevel } from "./adapters/dictation-level";
 export { dictationRecording } from "./adapters/dictation-progress";
 export { createVoiceActivation } from "./voice/voice-activation";
+export { stopActiveSpeech, subscribeSpeechEnd } from "./voice/active-speech";
+export { markVoiceLoopActive, voiceLoopActive } from "./voice/voice-loop-active";
+export {
+  createVoiceLoopEngine,
+  type VoiceLoopEngine,
+  type VoiceLoopPhase,
+} from "./voice/voice-loop-engine";
+export {
+  describeMediaError,
+  onMicrophoneLost,
+  openDictationMicrophone,
+  stopStream,
+} from "./adapters/studio-web-speech-dictation-adapter";
 export {
   dictationFailed,
   dictationProducedClip,

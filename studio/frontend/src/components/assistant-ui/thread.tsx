@@ -163,6 +163,7 @@ import { PythonToolUI } from "@/components/assistant-ui/tool-ui-python";
 import { TerminalToolUI } from "@/components/assistant-ui/tool-ui-terminal";
 import { WebSearchToolUI } from "@/components/assistant-ui/tool-ui-web-search";
 import { ChatDictationBar } from "@/components/assistant-ui/chat-dictation-bar";
+import { VoiceLoopControl } from "@/components/assistant-ui/voice-loop-control";
 import {
   ChatAudioUploadMount,
   composerSubmitIntent,
@@ -511,6 +512,7 @@ import {
   setDictationComposer,
 } from "@/features/chat/utils/composer-dictation";
 import { registerStopReadingButton, subscribeSpeechEnd } from "@/features/chat/voice/active-speech";
+import { voiceLoopActive } from "@/features/chat/voice/voice-loop-active";
 import {
   micSendsAudioToModel,
   pickAudioForModel,
@@ -5869,7 +5871,7 @@ const Composer: FC<{
     return () => window.removeEventListener("keydown", collapseOnEscape, true);
   }, []);
   const startDictation = useCallback(() => {
-    if (audioUpload.busy || dictationEntryDisabled) return;
+    if (audioUpload.busy || dictationEntryDisabled || voiceLoopActive()) return;
     if (usePromptEnhanceRun.getState().running) {
       toast.error(translate("chatComposer.toast.waitForPromptRewrite"));
       return;
@@ -6000,7 +6002,7 @@ const Composer: FC<{
   useEffect(() => {
     if (!continuousVoice && activationMode === "continuous") return;
     return subscribeSpeechEnd(() => {
-      if (!chatActive || dictationRecording()) return;
+      if (!chatActive || dictationRecording() || voiceLoopActive()) return;
       voiceGateRef.current.replyFinished(Date.now());
       startDictation();
     });
@@ -6676,6 +6678,10 @@ const Composer: FC<{
     () => rightControlHandlersRef.current.startDictation(),
     [],
   );
+  const onRightControlsVoiceSubmit = useCallback(
+    () => formRef.current?.requestSubmit(),
+    [],
+  );
   const enhanceRunning = usePromptEnhanceRun((s) => s.running);
   const rightControlsDisabled =
     disabled ||
@@ -6702,6 +6708,7 @@ const Composer: FC<{
         onStopClick={stopQueue}
         onResumeClick={resumeQueue}
         onDictateClick={onRightControlsDictate}
+        onVoiceSubmit={onRightControlsVoiceSubmit}
         audioUploadBusy={audioUploadBusy}
         audioUploadProgress={audioUpload.progress}
         onAudioUploadCancel={audioUpload.cancel}
@@ -8210,6 +8217,7 @@ const ComposerRightControls: FC<{
   onStopClick?: () => void;
   onResumeClick?: () => void;
   onDictateClick?: () => void;
+  onVoiceSubmit?: () => void;
   audioUploadBusy: boolean;
   audioUploadProgress: RecordingProgress | null;
   onAudioUploadCancel: () => void;
@@ -8225,6 +8233,7 @@ const ComposerRightControls: FC<{
   onStopClick,
   onResumeClick,
   onDictateClick,
+  onVoiceSubmit,
   audioUploadBusy,
   audioUploadProgress,
   onAudioUploadCancel,
@@ -8385,17 +8394,26 @@ const ComposerRightControls: FC<{
             <HugeiconsIcon icon={Cancel01Icon} className="size-3.5" aria-hidden="true" />
           </Button>
         ) : (
-          <TooltipIconButton
-            tooltip={micLabel}
-            aria-label={micLabel}
-            type="button"
-            variant="ghost"
-            className="size-9 rounded-full text-foreground"
-            disabled={dictationDisabled}
-            onClick={onDictateClick}
-          >
-            <MicIcon className="unsloth-dictate-icon size-6" />
-          </TooltipIconButton>
+          <>
+            <TooltipIconButton
+              tooltip={micLabel}
+              aria-label={micLabel}
+              type="button"
+              variant="ghost"
+              className="size-9 rounded-full text-foreground"
+              disabled={dictationDisabled}
+              onClick={onDictateClick}
+            >
+              <MicIcon className="unsloth-dictate-icon size-6" />
+            </TooltipIconButton>
+            {onVoiceSubmit ? (
+              <VoiceLoopControl
+                chatActive={chatActive}
+                disabled={dictationDisabled || disabled}
+                onSubmit={onVoiceSubmit}
+              />
+            ) : null}
+          </>
         )}
       </ComposerPrimitive.If>
       <AuiIf
