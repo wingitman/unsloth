@@ -2748,6 +2748,16 @@ export const ko = {
         continuousVoice: "Keep listening after each reply",
         continuousVoiceHint:
           "After each spoken reply, local dictation starts again on its own. Turn this off to use Talk once.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How a spoken turn is recognised. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "제공업체",
         connectionDescription: "모델 제공업체에서 OpenAI 호환 서버와 선택적 API 키를 추가하세요.",
         connectionPlaceholder: "제공업체 선택",

@@ -132,6 +132,13 @@ export interface VoiceSettingsState {
   continuousVoice: boolean;
   setContinuousVoice: (enabled: boolean) => void;
 
+  activationMode: ActivationMode;
+  setActivationMode: (mode: ActivationMode) => void;
+  wakePhrases: string[];
+  setWakePhrases: (phrases: string[]) => void;
+  idleMs: number;
+  setIdleMs: (ms: number) => void;
+
   /** BCP 47 tag, or "auto". */
   dictationLanguage: string;
   setDictationLanguage: (value: string) => void;
@@ -279,6 +286,14 @@ export const useVoiceSettingsStore = create<VoiceSettingsState>()(
 
       continuousVoice: false,
       setContinuousVoice: (continuousVoice) => set({ continuousVoice }),
+
+      activationMode: "hybrid",
+      setActivationMode: (activationMode) => set({ activationMode }),
+      wakePhrases: ["Hey Sloth", "Sloth"],
+      setWakePhrases: (wakePhrases) =>
+        set({ wakePhrases: normalizeWakePhrases(wakePhrases) }),
+      idleMs: 30_000,
+      setIdleMs: (idleMs) => set({ idleMs: normalizeIdle(idleMs) }),
 
       dictationLanguage: "auto",
       setDictationLanguage: (dictationLanguage) =>
@@ -440,6 +455,9 @@ export const useVoiceSettingsStore = create<VoiceSettingsState>()(
           talkOnce: saved?.talkOnce === true,
           turnSilenceMs: normalizeSilence(saved?.turnSilenceMs),
           continuousVoice: saved?.continuousVoice === true,
+          activationMode: normalizeActivationMode(saved?.activationMode),
+          wakePhrases: normalizeWakePhrases(saved?.wakePhrases),
+          idleMs: normalizeIdle(saved?.idleMs),
           micTarget: saved?.micTarget === "model" ? "model" : "asr",
           sttModel,
           sttGgufVariant:
@@ -543,6 +561,22 @@ function normalizeRecentDictations(value: unknown): RecentDictation[] {
 
 function normalizeSilence(value: unknown): number {
   return Math.round(clampNumber(value, 500, 4000, 1500) / 100) * 100;
+}
+
+export type ActivationMode = "continuous" | "wake-only" | "hybrid";
+
+function normalizeActivationMode(value: unknown): ActivationMode {
+  return value === "wake-only" || value === "hybrid" ? value : "continuous";
+}
+
+function normalizeWakePhrases(value: unknown): string[] {
+  if (!Array.isArray(value)) return ["Hey Sloth", "Sloth"];
+  const phrases = [...new Set(value.map(String).map((s) => s.trim()).filter(Boolean))];
+  return phrases.length > 0 ? phrases.slice(0, 8) : ["Hey Sloth", "Sloth"];
+}
+
+function normalizeIdle(value: unknown): number {
+  return Math.round(clampNumber(value, 5_000, 600_000, 30_000) / 1_000) * 1_000;
 }
 
 function clampNumber(

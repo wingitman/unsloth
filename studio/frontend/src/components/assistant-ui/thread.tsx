@@ -156,6 +156,7 @@ import {
   useRewindDialogStore,
   useDeleteMessageDialogStore,
   dictationRecording,
+  createVoiceActivation,
 } from "@/features/chat";
 import { RenderHtmlToolUI } from "@/components/assistant-ui/tool-ui-render-html";
 import { PythonToolUI } from "@/components/assistant-ui/tool-ui-python";
@@ -5965,12 +5966,46 @@ const Composer: FC<{
   const talkOnce = useVoiceSettingsStore((s) => s.talkOnce);
   const continuousVoice = useVoiceSettingsStore((s) => s.continuousVoice);
   const turnSilenceMs = useVoiceSettingsStore((s) => s.turnSilenceMs);
+  const activationMode = useVoiceSettingsStore((s) => s.activationMode);
+  const wakePhrases = useVoiceSettingsStore((s) => s.wakePhrases);
+  const idleMs = useVoiceSettingsStore((s) => s.idleMs);
+  const voiceGateRef = useRef<ReturnType<typeof createVoiceActivation> | null>(
+    null,
+  );
   useEffect(() => {
     if ((!talkOnce && !continuousVoice) || !isDictating) return;
     const session = dictationFor(composerIdentity);
-    return session?.armTurnEnd?.(() => {
-      sendAfterDictation();
-    }, turnSilenceMs);
+    if (!session?.armTurnEnd) return;
+    const gate = createVoiceActivation(activationMode, wakePhrases, idleMs);
+    voiceGateRef.current = gate;
+    const finish = () => {
+      const composer = aui.composer();
+      const text = composer.getState().text;
+      const base = dictationBaseTextRef.current ?? "";
+      const produced = text.startsWith(base) ? text.slice(base.length) : text;
+      const decision = gate.evaluate(produced.trim(), Date.now());
+      if (decision.kind === "accept") {
+        composer.setText(appendTranscript(base, decision.text));
+        sendAfterDictation();
+        return;
+      }
+      if (decision.kind === "armed") {
+        session.armTurnEnd?.(() => finish(), turnSilenceMs);
+        return;
+      }
+      composer.setText(base);
+      session.cancel?.();
+      if (continuousVoice) {
+        window.setTimeout(() => {
+          if (!dictationRecording()) startDictation();
+        }, 0);
+      }
+    };
+    const disarm = session.armTurnEnd(() => finish(), turnSilenceMs);
+    return () => {
+      disarm?.();
+      if (voiceGateRef.current === gate) voiceGateRef.current = null;
+    };
   }, [
     talkOnce,
     continuousVoice,
@@ -5978,12 +6013,18 @@ const Composer: FC<{
     composerIdentity,
     turnSilenceMs,
     sendAfterDictation,
+    activationMode,
+    wakePhrases,
+    idleMs,
+    aui,
+    startDictation,
   ]);
 
   useEffect(() => {
     if (!continuousVoice) return;
     return subscribeSpeechEnd(() => {
       if (!chatActive || dictationRecording()) return;
+      voiceGateRef.current?.replyFinished(Date.now());
       startDictation();
     });
   }, [continuousVoice, chatActive, startDictation]);

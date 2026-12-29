@@ -2845,6 +2845,16 @@ export const th = {
         continuousVoice: "Keep listening after each reply",
         continuousVoiceHint:
           "After each spoken reply, local dictation starts again on its own. Turn this off to use Talk once.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How a spoken turn is recognised. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "ผู้ให้บริการ",
         connectionDescription: "เพิ่มเซิร์ฟเวอร์ที่เข้ากันได้กับ OpenAI และคีย์ API (ไม่บังคับ) ในผู้ให้บริการโมเดล",
         connectionPlaceholder: "เลือกผู้ให้บริการ",

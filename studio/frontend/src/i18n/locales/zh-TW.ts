@@ -2823,6 +2823,16 @@ export const zhTW = {
         continuousVoice: "Keep listening after each reply",
         continuousVoiceHint:
           "After each spoken reply, local dictation starts again on its own. Turn this off to use Talk once.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How a spoken turn is recognised. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "供應商",
         connectionDescription: "在「模型供應商」中新增 OpenAI 相容伺服器與選用的 API 金鑰。",
         connectionPlaceholder: "選擇供應商",

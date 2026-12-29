@@ -2779,6 +2779,16 @@ export const de = {
         continuousVoice: "Keep listening after each reply",
         continuousVoiceHint:
           "After each spoken reply, local dictation starts again on its own. Turn this off to use Talk once.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How a spoken turn is recognised. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Anbieter",
         connectionDescription: "Fügen Sie unter Modellanbieter einen OpenAI-kompatiblen Server und optional einen API-Schlüssel hinzu.",
         connectionPlaceholder: "Anbieter auswählen",
