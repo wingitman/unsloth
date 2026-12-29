@@ -2820,6 +2820,9 @@ export const zhTW = {
         talkOnceHint:
           "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
         turnSilence: "Pause to finish a turn",
+        continuousVoice: "Keep listening after each reply",
+        continuousVoiceHint:
+          "After each spoken reply, local dictation starts again on its own. Turn this off to use Talk once.",
         connectionLabel: "供應商",
         connectionDescription: "在「模型供應商」中新增 OpenAI 相容伺服器與選用的 API 金鑰。",
         connectionPlaceholder: "選擇供應商",

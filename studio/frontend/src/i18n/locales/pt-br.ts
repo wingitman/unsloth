@@ -2770,6 +2770,9 @@ export const ptBR = {
         talkOnceHint:
           "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
         turnSilence: "Pause to finish a turn",
+        continuousVoice: "Keep listening after each reply",
+        continuousVoiceHint:
+          "After each spoken reply, local dictation starts again on its own. Turn this off to use Talk once.",
         connectionLabel: "Provedor",
         connectionDescription: "Adicione um servidor compatível com OpenAI e uma chave de API opcional em Provedores de modelos.",
         connectionPlaceholder: "Selecione um provedor",

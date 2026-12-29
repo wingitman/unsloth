@@ -7,6 +7,7 @@ import test from "node:test";
 import {
   registerStopReadingButton,
   speechNeedsStopButton,
+  subscribeSpeechEnd,
   trackedSpeechAdapter,
 } from "../src/features/chat/voice/active-speech.ts";
 
@@ -46,4 +47,35 @@ test("one reply is read at a time, with one Stop button on screen", () => {
   assert.equal(speechNeedsStopButton(), true);
   end();
   assert.equal(speechNeedsStopButton(), false);
+});
+
+test("speech end fires after the utterance finishes, not when it starts", () => {
+  let finish = () => {};
+  const adapter = trackedSpeechAdapter({
+    speak: () => {
+      const status = { type: "running" };
+      let notify = () => {};
+      finish = () => {
+        status.type = "ended";
+        notify();
+      };
+      return {
+        status,
+        cancel: () => {},
+        subscribe: (callback: () => void) => {
+          notify = callback;
+          return () => {};
+        },
+      } as never;
+    },
+  });
+  const ended: string[] = [];
+  const unsubscribe = subscribeSpeechEnd(() => ended.push("done"));
+  adapter.speak("one");
+  assert.deepEqual(ended, []);
+  finish();
+  assert.deepEqual(ended, ["done"]);
+  finish();
+  assert.deepEqual(ended, ["done"]);
+  unsubscribe();
 });

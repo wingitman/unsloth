@@ -2745,6 +2745,9 @@ export const ko = {
         talkOnceHint:
           "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
         turnSilence: "Pause to finish a turn",
+        continuousVoice: "Keep listening after each reply",
+        continuousVoiceHint:
+          "After each spoken reply, local dictation starts again on its own. Turn this off to use Talk once.",
         connectionLabel: "제공업체",
         connectionDescription: "모델 제공업체에서 OpenAI 호환 서버와 선택적 API 키를 추가하세요.",
         connectionPlaceholder: "제공업체 선택",

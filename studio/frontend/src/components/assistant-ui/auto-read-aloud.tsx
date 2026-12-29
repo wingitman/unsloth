@@ -30,6 +30,7 @@ export const AutoReadAloud: FC = () => {
   const autoReads = useCallback(
     () =>
       useVoiceSettingsStore.getState().autoReadAloud ||
+      useVoiceSettingsStore.getState().continuousVoice ||
       threadAutoReads(aui.threadListItem().getState().id, aui.threadListItem().getState().remoteId),
     [aui],
   );

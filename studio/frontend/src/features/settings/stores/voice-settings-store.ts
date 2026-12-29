@@ -129,6 +129,9 @@ export interface VoiceSettingsState {
   turnSilenceMs: number;
   setTurnSilenceMs: (ms: number) => void;
 
+  continuousVoice: boolean;
+  setContinuousVoice: (enabled: boolean) => void;
+
   /** BCP 47 tag, or "auto". */
   dictationLanguage: string;
   setDictationLanguage: (value: string) => void;
@@ -273,6 +276,9 @@ export const useVoiceSettingsStore = create<VoiceSettingsState>()(
       setTalkOnce: (talkOnce) => set({ talkOnce }),
       turnSilenceMs: 1500,
       setTurnSilenceMs: (ms) => set({ turnSilenceMs: normalizeSilence(ms) }),
+
+      continuousVoice: false,
+      setContinuousVoice: (continuousVoice) => set({ continuousVoice }),
 
       dictationLanguage: "auto",
       setDictationLanguage: (dictationLanguage) =>
@@ -433,6 +439,7 @@ export const useVoiceSettingsStore = create<VoiceSettingsState>()(
           dictationEngine,
           talkOnce: saved?.talkOnce === true,
           turnSilenceMs: normalizeSilence(saved?.turnSilenceMs),
+          continuousVoice: saved?.continuousVoice === true,
           micTarget: saved?.micTarget === "model" ? "model" : "asr",
           sttModel,
           sttGgufVariant:

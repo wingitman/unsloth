@@ -6,9 +6,14 @@ import type { SpeechSynthesisAdapter } from "@assistant-ui/react";
 let active: SpeechSynthesisAdapter.Utterance | null = null;
 let stopButtons = 0;
 const listeners = new Set<() => void>();
+const endListeners = new Set<() => void>();
 
 function changed(): void {
   for (const listener of [...listeners]) listener();
+}
+
+function ended(): void {
+  for (const listener of [...endListeners]) listener();
 }
 
 export function stopActiveSpeech(): void {
@@ -32,6 +37,7 @@ export function trackedSpeechAdapter(
         if (utterance.status.type !== "ended" || active !== utterance) return;
         active = null;
         changed();
+        ended();
       });
       changed();
       return utterance;
@@ -51,6 +57,11 @@ export function registerStopReadingButton(): () => void {
 export function subscribeActiveSpeech(listener: () => void): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);
+}
+
+export function subscribeSpeechEnd(listener: () => void): () => void {
+  endListeners.add(listener);
+  return () => endListeners.delete(listener);
 }
 
 export function speechNeedsStopButton(): boolean {

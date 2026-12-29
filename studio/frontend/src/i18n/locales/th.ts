@@ -2842,6 +2842,9 @@ export const th = {
         talkOnceHint:
           "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
         turnSilence: "Pause to finish a turn",
+        continuousVoice: "Keep listening after each reply",
+        continuousVoiceHint:
+          "After each spoken reply, local dictation starts again on its own. Turn this off to use Talk once.",
         connectionLabel: "ผู้ให้บริการ",
         connectionDescription: "เพิ่มเซิร์ฟเวอร์ที่เข้ากันได้กับ OpenAI และคีย์ API (ไม่บังคับ) ในผู้ให้บริการโมเดล",
         connectionPlaceholder: "เลือกผู้ให้บริการ",

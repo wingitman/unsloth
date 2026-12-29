@@ -155,6 +155,7 @@ import {
   useContextReportStore,
   useRewindDialogStore,
   useDeleteMessageDialogStore,
+  dictationRecording,
 } from "@/features/chat";
 import { RenderHtmlToolUI } from "@/components/assistant-ui/tool-ui-render-html";
 import { PythonToolUI } from "@/components/assistant-ui/tool-ui-python";
@@ -508,7 +509,7 @@ import {
   returnToDictation,
   setDictationComposer,
 } from "@/features/chat/utils/composer-dictation";
-import { registerStopReadingButton } from "@/features/chat/voice/active-speech";
+import { registerStopReadingButton, subscribeSpeechEnd } from "@/features/chat/voice/active-speech";
 import {
   micSendsAudioToModel,
   pickAudioForModel,
@@ -5962,20 +5963,30 @@ const Composer: FC<{
   }, [aui, composerIdentity]);
 
   const talkOnce = useVoiceSettingsStore((s) => s.talkOnce);
+  const continuousVoice = useVoiceSettingsStore((s) => s.continuousVoice);
   const turnSilenceMs = useVoiceSettingsStore((s) => s.turnSilenceMs);
   useEffect(() => {
-    if (!talkOnce || !isDictating) return;
+    if ((!talkOnce && !continuousVoice) || !isDictating) return;
     const session = dictationFor(composerIdentity);
     return session?.armTurnEnd?.(() => {
       sendAfterDictation();
     }, turnSilenceMs);
   }, [
     talkOnce,
+    continuousVoice,
     isDictating,
     composerIdentity,
     turnSilenceMs,
     sendAfterDictation,
   ]);
+
+  useEffect(() => {
+    if (!continuousVoice) return;
+    return subscribeSpeechEnd(() => {
+      if (!chatActive || dictationRecording()) return;
+      startDictation();
+    });
+  }, [continuousVoice, chatActive, startDictation]);
 
   const dictationBlocked = dictationSendBlocked({
     composerDisabled: Boolean(disabled),

@@ -541,6 +541,10 @@ export function VoiceTab() {
   const setTalkOnce = useVoiceSettingsStore((s) => s.setTalkOnce);
   const turnSilenceMs = useVoiceSettingsStore((s) => s.turnSilenceMs);
   const setTurnSilenceMs = useVoiceSettingsStore((s) => s.setTurnSilenceMs);
+  const continuousVoice = useVoiceSettingsStore((s) => s.continuousVoice);
+  const setContinuousVoice = useVoiceSettingsStore(
+    (s) => s.setContinuousVoice,
+  );
   const dictationLanguage = useVoiceSettingsStore((s) => s.dictationLanguage);
   const setDictationLanguage = useVoiceSettingsStore(
     (s) => s.setDictationLanguage,
@@ -1719,7 +1723,19 @@ export function VoiceTab() {
             />
           </SettingsRow>
         )}
-        {isLocalEngine && talkOnce && (
+        {isLocalEngine && (
+          <SettingsRow
+            label={t("settings.voice.dictation.continuousVoice")}
+            description={t("settings.voice.dictation.continuousVoiceHint")}
+          >
+            <Switch
+              aria-label={t("settings.voice.dictation.continuousVoice")}
+              checked={continuousVoice}
+              onCheckedChange={setContinuousVoice}
+            />
+          </SettingsRow>
+        )}
+        {isLocalEngine && (talkOnce || continuousVoice) && (
           <SettingsRow
             label={t("settings.voice.dictation.turnSilence")}
             description={`${turnSilenceMs} ms`}
