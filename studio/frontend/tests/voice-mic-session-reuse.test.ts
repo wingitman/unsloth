@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { loadWithStubs } from "./helpers/module-stubs.ts";
+import * as voiceActivation from "../src/features/chat/voice/voice-activation.ts";
 
 type Bridge = typeof import("../src/features/chat/voice/voice-loop-bridge.ts");
 type Adapter = typeof import("../src/features/chat/adapters/studio-voice-loop-adapter.ts");
@@ -69,7 +70,13 @@ function world(
   const mic: { exact: string | null }[] = [];
   const streams: FakeStream[] = [];
   const loads = { stt: 0, vad: 0 };
-  const settings = { micDeviceId: options.micDeviceId ?? "default", sttModel: "whisper" };
+  const settings = {
+    micDeviceId: options.micDeviceId ?? "default",
+    sttModel: "whisper",
+    activationMode: "continuous",
+    wakePhrases: [],
+    idleMs: 30_000,
+  };
   const runtime = {
     selectedSttModelId: "whisper",
     selectedVadModelId: "pulsevad",
@@ -114,6 +121,7 @@ function world(
         createBargeGate: () => ({ loudMs: 0 }),
         stepBargeGate: () => false,
       },
+      "../voice/voice-activation": voiceActivation,
       "@/features/chat/voice/turn-complete": {
         isBackchannel: () => false,
         joinTurn: (a: string, b: string) => `${a} ${b}`,

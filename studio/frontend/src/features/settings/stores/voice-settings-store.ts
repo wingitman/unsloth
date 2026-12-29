@@ -102,6 +102,13 @@ export interface VoiceSettingsState {
   dictationEngine: DictationEngine;
   setDictationEngine: (value: DictationEngine) => void;
 
+  activationMode: ActivationMode;
+  setActivationMode: (mode: ActivationMode) => void;
+  wakePhrases: string[];
+  setWakePhrases: (phrases: string[]) => void;
+  idleMs: number;
+  setIdleMs: (ms: number) => void;
+
   micTarget: MicTarget;
   setMicTarget: (value: MicTarget) => void;
 
@@ -225,6 +232,14 @@ export const useVoiceSettingsStore = create<VoiceSettingsState>()(
 
       dictationEngine: isTauri ? "model" : "browser",
       setDictationEngine: (dictationEngine) => set({ dictationEngine }),
+
+      activationMode: "hybrid",
+      setActivationMode: (activationMode) => set({ activationMode }),
+      wakePhrases: ["Hey Sloth", "Sloth"],
+      setWakePhrases: (wakePhrases) =>
+        set({ wakePhrases: normalizeWakePhrases(wakePhrases) }),
+      idleMs: 30_000,
+      setIdleMs: (idleMs) => set({ idleMs: normalizeIdle(idleMs) }),
 
       micTarget: "asr",
       setMicTarget: (micTarget) => set({ micTarget }),
@@ -421,6 +436,9 @@ export const useVoiceSettingsStore = create<VoiceSettingsState>()(
           ...current,
           micDeviceId: asString(saved?.micDeviceId, "default"),
           dictationEngine,
+          activationMode: normalizeActivationMode(saved?.activationMode),
+          wakePhrases: normalizeWakePhrases(saved?.wakePhrases),
+          idleMs: normalizeIdle(saved?.idleMs),
           micTarget: saved?.micTarget === "model" ? "model" : "asr",
           sttModel,
           sttGgufVariant:
@@ -530,6 +548,24 @@ function clampNumber(
 ): number {
   if (typeof value !== "number" || Number.isNaN(value)) return fallback;
   return Math.min(max, Math.max(min, value));
+}
+
+export type ActivationMode = "continuous" | "wake-only" | "hybrid";
+
+function normalizeActivationMode(value: unknown): ActivationMode {
+  return value === "wake-only" || value === "hybrid" ? value : "continuous";
+}
+
+function normalizeWakePhrases(value: unknown): string[] {
+  if (!Array.isArray(value)) return ["Hey Sloth", "Sloth"];
+  const phrases = [
+    ...new Set(value.map(String).map((s) => s.trim()).filter(Boolean)),
+  ];
+  return phrases.length > 0 ? phrases.slice(0, 8) : ["Hey Sloth", "Sloth"];
+}
+
+function normalizeIdle(value: unknown): number {
+  return Math.round(clampNumber(value, 5_000, 600_000, 30_000) / 1_000) * 1_000;
 }
 
 export function resolveDictationLanguage(setting?: string): string {

@@ -14,6 +14,7 @@ import {
   joinTurn,
   looksUnfinished,
 } from "@/features/chat/voice/turn-complete";
+import { createVoiceActivation } from "../voice/voice-activation";
 import {
   VadUnavailableError,
   detectSpeech,
@@ -331,6 +332,11 @@ export class StudioVoiceLoopAdapter implements DictationAdapter {
     const epoch = heldEpoch;
     const switchedOff = () =>
       getVoiceMode() === "off" || voiceOffEpoch() !== offAtOpen || epoch !== heldEpoch;
+    const gate = createVoiceActivation(
+      useVoiceSettingsStore.getState().activationMode,
+      useVoiceSettingsStore.getState().wakePhrases,
+      useVoiceSettingsStore.getState().idleMs,
+    );
     // A thread switch or Stop queued behind finish() resets the turn: the old words never submit into it.
     // A re-arm may have given up while this clip was in STT: voice still on listens again.
     const dropSwitched = () => {
@@ -338,9 +344,19 @@ export class StudioVoiceLoopAdapter implements DictationAdapter {
       if (getVoiceMode() === "active") setTimeout(() => requestVoiceResume(), 0);
     };
     const finishAndSubmit = (text: string) => {
+      const decision = gate.evaluate(text.trim(), Date.now());
+      if (decision.kind !== "accept") {
+        finish("stopped");
+        setTimeout(() => {
+          if (getVoiceMode() === "active") requestVoiceResume();
+        }, 0);
+        return;
+      }
+      const finalText = decision.text;
+      gate.replyFinished(Date.now());
       submitPending = true;
-      emitSpeech(text, true);
-      finish("stopped", text);
+      emitSpeech(finalText, true);
+      finish("stopped", finalText);
       setTimeout(() => {
         submitPending = false;
         if (!switchedOff()) requestVoiceSubmit();

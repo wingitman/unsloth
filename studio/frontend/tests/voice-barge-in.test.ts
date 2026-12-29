@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import * as bargeGate from "../src/features/chat/voice/barge-gate.ts";
+import * as voiceActivation from "../src/features/chat/voice/voice-activation.ts";
 import { loadWithStubs } from "./helpers/module-stubs.ts";
 
 type Bridge = typeof import("../src/features/chat/voice/voice-loop-bridge.ts");
@@ -66,6 +67,7 @@ function world() {
       "@/features/chat/adapters/pcm-recorder": { encodeWav: () => new ArrayBuffer(0) },
       "@/features/chat/stores/chat-runtime-store": { useChatRuntimeStore: { getState: () => runtime } },
       "@/features/chat/voice/barge-gate": bargeGate,
+      "../voice/voice-activation": voiceActivation,
       "@/features/chat/voice/turn-complete": {
         isBackchannel: () => false,
         joinTurn: (a: string, b: string) => `${a} ${b}`,
@@ -85,7 +87,15 @@ function world() {
       "@/features/chat/voice/voice-loop-bridge": bridge,
       "@/features/settings/stores/stt-download-prompt-store": { requestSttDownload: () => {} },
       "@/features/settings/stores/voice-settings-store": {
-        useVoiceSettingsStore: { getState: () => ({ micDeviceId: "default", sttModel: "whisper" }) },
+        useVoiceSettingsStore: {
+          getState: () => ({
+            micDeviceId: "default",
+            sttModel: "whisper",
+            activationMode: "continuous",
+            wakePhrases: [],
+            idleMs: 30_000,
+          }),
+        },
       },
       "@/lib/toast": { toast: { error: () => {} } },
       "./stt-errors": { SttModelNotDownloadedError: class extends Error {} },
