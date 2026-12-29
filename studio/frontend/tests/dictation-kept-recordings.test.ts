@@ -4,6 +4,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { createTurnEndDetector } from "../src/features/chat/adapters/dictation-level.ts";
 import * as outcome from "../src/features/chat/adapters/dictation-outcome.ts";
 import * as progress from "../src/features/chat/adapters/dictation-progress.ts";
 import { sttVocabularyHeader } from "../src/features/settings/stores/stt-vocabulary.ts";
@@ -22,6 +23,7 @@ let onFrame: (rms: number, now: number) => void;
 let openMicrophone: () => Promise<unknown>;
 let unplug: () => void;
 let released = 0;
+let customEndpoint = false;
 
 const reply = (text: string) => new Response(JSON.stringify({ text }));
 const refuse = (detail: string) =>
@@ -86,12 +88,19 @@ const stubs: Record<string, unknown> = {
     sttModelVariant: () => null,
     sttVocabularyHeader,
     useVoiceSettingsStore: {
-      getState: () => ({ sttModel: "qwen3-asr-0.6b", dictionary: ["Unsloth"] }),
+      getState: () => ({
+        sttModel: "qwen3-asr-0.6b",
+        dictionary: ["Unsloth"],
+        dictationEngine: customEndpoint ? "custom" : "model",
+        sttProviderId: "test-provider",
+        sttProviderModel: "test-model",
+      }),
     },
   },
   "@/i18n": { translate: (key: string) => key.split(".").at(-1) },
   sonner: { toast: { error: show, info: show, warning: show, dismiss() {} } },
   "./dictation-level": {
+    createTurnEndDetector,
     startDictationLevelMeter: (_stream: unknown, frame: typeof onFrame) => {
       onFrame = frame;
       return () => {};
@@ -142,9 +151,101 @@ test.beforeEach(() => {
   toasts.length = 0;
   uploads.length = 0;
   released = 0;
+  customEndpoint = false;
   transcribe = () => reply("hello");
   load = () => new Response("{}");
   openMicrophone = microphone;
+});
+
+function frames(start: number, end: number, rms = 0) {
+  for (let t = start; t <= end; t += 20) onFrame(rms, t);
+}
+
+test("turn detection ignores silence and clicks, then waits for the full pause", async () => {
+  const { session } = await record();
+  let turns = 0;
+  session.armTurnEnd(() => turns++);
+  frames(0, 2000);
+  onFrame(0.2, 2020);
+  frames(2040, 4000);
+  frames(4020, 4200, 0.2);
+  frames(4220, 5680);
+  frames(5700, 5800, 0.2);
+  frames(5820, 7280);
+  assert.equal(turns, 0);
+  onFrame(0, 7300);
+  assert.equal(turns, 1);
+  frames(7320, 7600, 0.2);
+  frames(7620, 9400);
+  assert.equal(turns, 1);
+  assert.equal(session.progress.get().phase, "recording");
+  session.cancel();
+});
+
+test("a recorder segment boundary is not a turn boundary", async () => {
+  const { session } = await record();
+  let turns = 0;
+  session.armTurnEnd(() => {
+    turns++;
+    void session.stop();
+  }, 800);
+  const start = Math.ceil(performance.now()) + 21_000;
+  frames(start, start + 200, 0.2);
+  frames(start + 220, start + 780);
+  await flush();
+  assert.equal(uploads.length, 1);
+  assert.equal(turns, 0);
+  frames(start + 800, start + 1000);
+  await flush();
+  assert.equal(turns, 1);
+  assert.equal(session.status.type, "ended");
+});
+
+test("missing samples, pause and Stop cannot trigger a turn", async () => {
+  const { session } = await record();
+  const unexpected = () => assert.fail("stale turn");
+  session.armTurnEnd(unexpected);
+  frames(0, 300, 0.2);
+  frames(2500, 4800);
+  const staleFrame = onFrame;
+  session.pause();
+  session.resume();
+  await flush();
+  frames(5000, 5400, 0.2);
+  frames(5420, 7200);
+  session.armTurnEnd(unexpected);
+  for (let t = 7300; t <= 9500; t += 20) staleFrame(t < 7800 ? 0.2 : 0, t);
+  frames(9600, 10000, 0.2);
+  await session.stop();
+  frames(10020, 12000);
+});
+
+test("only the current arm can be disarmed by its cleanup", async () => {
+  const { session } = await record();
+  const disarm = session.armTurnEnd(() => assert.fail("replaced"));
+  let turns = 0;
+  session.armTurnEnd(() => turns++, 500);
+  disarm();
+  frames(0, 200, 0.2);
+  frames(220, 700);
+  assert.equal(turns, 1);
+  session.armTurnEnd(() => assert.fail("disarmed"))();
+  frames(720, 1000, 0.2);
+  frames(1020, 2600);
+  session.cancel();
+});
+
+test("custom transcription endpoints cannot arm local turn detection", async () => {
+  customEndpoint = true;
+  const { session } = await record();
+  assert.equal(session.armTurnEnd, undefined);
+  session.cancel();
+});
+
+test("no turn controls outside the chat recording bar", async () => {
+  const { session } = await record(null);
+  assert.equal(session.armTurnEnd, undefined);
+  session.cancel();
 });
 
 for (const chatId of [undefined, null]) {

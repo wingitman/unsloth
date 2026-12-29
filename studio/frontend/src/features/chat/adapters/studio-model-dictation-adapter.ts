@@ -39,7 +39,10 @@ import { withAbort } from "../../hub/lib/abort-signals";
 import { encryptProviderApiKey } from "../api/providers-api";
 import { getExternalProviderApiKey } from "../external-providers";
 import { useExternalProvidersStore } from "../stores/external-providers-store";
-import { startDictationLevelMeter } from "./dictation-level";
+import {
+  createTurnEndDetector,
+  startDictationLevelMeter,
+} from "./dictation-level";
 import { createDictationEvents, createDictationProgress } from "./dictation-progress";
 import { type SegmentRecorder, createAudioRecorder } from "./pcm-recorder";
 import { SttModelNotDownloadedError, sttRequestError } from "./stt-errors";
@@ -635,6 +638,9 @@ export class StudioModelDictationAdapter implements DictationAdapter {
     let currentSeg: Segment | null = null;
     let segCounter = 0;
     let pendingRecorders = 0;
+    let turn:
+      | { detect: ReturnType<typeof createTurnEndDetector>; end: () => void }
+      | undefined;
     let silenceMs = 0;
     let lastFrameAt = 0;
     let cutting = false;
@@ -682,6 +688,7 @@ export class StudioModelDictationAdapter implements DictationAdapter {
     ) => {
       if (ended) return;
       ended = true;
+      turn = undefined;
       stopLevelMeter();
       if (currentSeg && currentSeg.recorder.state !== "inactive") {
         try {
@@ -856,7 +863,14 @@ export class StudioModelDictationAdapter implements DictationAdapter {
         lastFrameAt = now;
         return;
       }
-      if (rawRms > VOICE_RMS) {
+      const voiced = rawRms > VOICE_RMS;
+      if (turn?.detect(voiced, now)) {
+        const { end } = turn;
+        turn = undefined;
+        end();
+        if (ended || finalizing || !currentSeg) return;
+      }
+      if (voiced) {
         seg.voiced = true;
         silenceMs = 0;
       } else if (lastFrameAt) {
@@ -879,6 +893,7 @@ export class StudioModelDictationAdapter implements DictationAdapter {
       pause: () => {
         if (ended || finalizing || progress.get().phase !== "recording") return;
         opening += 1;
+        turn = undefined;
         progress.setPhase("paused");
         stopLevelMeter();
         const seg = currentSeg;
@@ -897,6 +912,7 @@ export class StudioModelDictationAdapter implements DictationAdapter {
       stop: async () => {
         if (!ended && !finalizing) {
           finalizing = true;
+          turn = undefined;
           progress.setPhase("transcribing");
           stopLevelMeter();
           const seg = currentSeg;
@@ -937,6 +953,19 @@ export class StudioModelDictationAdapter implements DictationAdapter {
       },
     };
 
+    if (!usesExternalEndpoint && hasRecordingBar) {
+      session.armTurnEnd = (end, silenceMs) => {
+        if (ended || finalizing || progress.get().phase !== "recording") {
+          return () => {};
+        }
+        const armed = { detect: createTurnEndDetector(silenceMs), end };
+        turn = armed;
+        return () => {
+          if (turn === armed) turn = undefined;
+        };
+      };
+    }
+
     const begin = async () => {
       opening += 1;
       const attempt = opening;
@@ -963,7 +992,7 @@ export class StudioModelDictationAdapter implements DictationAdapter {
           );
         }
         stopLevelMeter = startDictationLevelMeter(stream, (rawRms, now) => {
-          onAudioFrame(rawRms, now);
+          if (attempt === opening && !ended) onAudioFrame(rawRms, now);
         });
         startSegment();
         session.status = { type: "running" };

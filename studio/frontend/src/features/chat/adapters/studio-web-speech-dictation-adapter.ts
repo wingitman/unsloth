@@ -44,6 +44,8 @@ const STOP_FINALIZATION_GRACE_MS = 350;
 export type StudioDictationSession = DictationAdapter.Session & {
   onEnd?: (callback: () => void) => () => void;
   progress?: DictationProgress;
+  /** Local model only. One shot; pause or Stop disarms it. */
+  armTurnEnd?: (callback: () => void, silenceMs?: number) => () => void;
   retry?: () => void;
   pause?: () => void;
   resume?: () => void;
