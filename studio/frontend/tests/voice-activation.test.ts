@@ -73,3 +73,19 @@ test("continuous leaves the transcript alone, including any wake phrase", () => 
   assert.deepEqual(gate.evaluate("Hey Nicole!", 1), accept("Hey Nicole!"));
   assert.deepEqual(gate.evaluate("Next", 2), accept("Next"));
 });
+
+test("Japanese wake phrases match kana and keep the command script intact", () => {
+  const gate = createVoiceActivation("wake-only", ["ねえ スロース", "スロース"]);
+  assert.deepEqual(gate.evaluate("ねえ スロース、今何時ですか？", 0), accept("今何時ですか？"));
+  gate.replyFinished(1);
+  assert.deepEqual(gate.evaluate("スロース、こんにちは。", 2), accept("こんにちは。"));
+  gate.replyFinished(3);
+  assert.deepEqual(gate.evaluate("スロースだけ", 4), ignore);
+  assert.deepEqual(gate.evaluate("こんにちは。", 5), ignore);
+});
+
+test("accented wake phrases match and preserve punctuation", () => {
+  const gate = createVoiceActivation("wake-only", ["Ehi bradipo"]);
+  assert.deepEqual(gate.evaluate("Ehi bradipo, com'è il tempo?", 0), accept("com'è il tempo?"));
+  assert.deepEqual(gate.evaluate("Com'è il tempo?", 1), ignore);
+});
