@@ -537,6 +537,10 @@ export function VoiceTab() {
   const setSttProviderModel = useVoiceSettingsStore(
     (s) => s.setSttProviderModel,
   );
+  const talkOnce = useVoiceSettingsStore((s) => s.talkOnce);
+  const setTalkOnce = useVoiceSettingsStore((s) => s.setTalkOnce);
+  const turnSilenceMs = useVoiceSettingsStore((s) => s.turnSilenceMs);
+  const setTurnSilenceMs = useVoiceSettingsStore((s) => s.setTurnSilenceMs);
   const dictationLanguage = useVoiceSettingsStore((s) => s.dictationLanguage);
   const setDictationLanguage = useVoiceSettingsStore(
     (s) => s.setDictationLanguage,
@@ -1702,6 +1706,36 @@ export function VoiceTab() {
             </Button>
           )}
         </SettingsRow>
+
+        {isLocalEngine && (
+          <SettingsRow
+            label={t("settings.voice.dictation.talkOnce")}
+            description={t("settings.voice.dictation.talkOnceHint")}
+          >
+            <Switch
+              aria-label={t("settings.voice.dictation.talkOnce")}
+              checked={talkOnce}
+              onCheckedChange={setTalkOnce}
+            />
+          </SettingsRow>
+        )}
+        {isLocalEngine && talkOnce && (
+          <SettingsRow
+            label={t("settings.voice.dictation.turnSilence")}
+            description={`${turnSilenceMs} ms`}
+          >
+            <Slider
+              aria-label={t("settings.voice.dictation.turnSilence")}
+              thumbValueText={(ms) => `${ms} ms`}
+              className="w-48"
+              value={[turnSilenceMs]}
+              min={500}
+              max={4000}
+              step={100}
+              onValueChange={([ms]) => ms !== undefined && setTurnSilenceMs(ms)}
+            />
+          </SettingsRow>
+        )}
 
         <SettingsRow
           label={t("settings.voice.dictation.languageLabel")}

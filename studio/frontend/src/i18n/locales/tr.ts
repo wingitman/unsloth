@@ -2923,6 +2923,10 @@ export const tr = {
           "Bir konuşmayı metne dönüştürme (STT) modelini yerel olarak çalıştırır ve çevrimdışı çalışır. İndirin, yükleyin; işlem yapılmadığında bellekten kaldırılır.",
         engineCustom: "Özel uç nokta",
         engineCustomDescription: "Kaydedilen sesi Model sağlayıcıları bölümündeki OpenAI uyumlu bir STT sunucusuna gönderir.",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "Sağlayıcı",
         connectionDescription: "Model sağlayıcıları bölümünde OpenAI uyumlu bir sunucu ve isteğe bağlı bir API anahtarı ekleyin.",
         connectionPlaceholder: "Bir sağlayıcı seçin",

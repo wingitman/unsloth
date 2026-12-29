@@ -2866,6 +2866,10 @@ export const sv = {
           "Kör en tal-till-text-modell (STT) lokalt och fungerar offline. Hämtar, läser in och avlastar sedan efter inaktivitet.",
         engineCustom: "Anpassad slutpunkt",
         engineCustomDescription: "Skickar inspelat ljud till en OpenAI-kompatibel STT-server från Modelleverantörer.",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "Leverantör",
         connectionDescription: "Lägg till en OpenAI-kompatibel server och valfri API-nyckel under Modelleverantörer.",
         connectionPlaceholder: "Välj en leverantör",

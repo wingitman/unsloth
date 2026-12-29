@@ -2929,6 +2929,10 @@ export const id = {
           "Menjalankan model ucapan ke teks (STT) secara lokal dan berfungsi offline. Unduh, muat, lalu model dilepas setelah tidak aktif.",
         engineCustom: "Endpoint kustom",
         engineCustomDescription: "Mengirim audio yang direkam ke server STT yang kompatibel dengan OpenAI dari Penyedia model Anda.",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "Penyedia",
         connectionDescription: "Tambahkan server yang kompatibel dengan OpenAI dan kunci API opsional di Penyedia model.",
         connectionPlaceholder: "Pilih penyedia",

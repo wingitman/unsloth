@@ -5961,6 +5961,22 @@ const Composer: FC<{
     aui.composer().stopDictation();
   }, [aui, composerIdentity]);
 
+  const talkOnce = useVoiceSettingsStore((s) => s.talkOnce);
+  const turnSilenceMs = useVoiceSettingsStore((s) => s.turnSilenceMs);
+  useEffect(() => {
+    if (!talkOnce || !isDictating) return;
+    const session = dictationFor(composerIdentity);
+    return session?.armTurnEnd?.(() => {
+      sendAfterDictation();
+    }, turnSilenceMs);
+  }, [
+    talkOnce,
+    isDictating,
+    composerIdentity,
+    turnSilenceMs,
+    sendAfterDictation,
+  ]);
+
   const dictationBlocked = dictationSendBlocked({
     composerDisabled: Boolean(disabled),
     uploading:

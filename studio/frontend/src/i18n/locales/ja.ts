@@ -2743,6 +2743,10 @@ export const ja = {
           "音声認識 (STT) モデルをローカルで実行し、オフラインでも動作します。ダウンロードして読み込むと、一定時間使わなければアンロードされます。",
         engineCustom: "カスタムエンドポイント",
         engineCustomDescription: "モデルプロバイダーに登録した OpenAI 互換 STT サーバーへ録音音声を送信します。",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "プロバイダー",
         connectionDescription: "モデルプロバイダーで OpenAI 互換サーバーと任意の API キーを追加してください。",
         connectionPlaceholder: "プロバイダーを選択",

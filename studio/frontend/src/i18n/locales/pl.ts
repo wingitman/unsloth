@@ -2945,6 +2945,10 @@ export const pl = {
         engineCustom: "Niestandardowy punkt końcowy",
         engineCustomDescription:
           "Wysyła nagrany dźwięk do serwera STT zgodnego z OpenAI z sekcji Dostawcy modeli.",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "Dostawca",
         connectionDescription: "Dodaj serwer zgodny z OpenAI i opcjonalny klucz API w sekcji Dostawcy modeli.",
         connectionPlaceholder: "Wybierz dostawcę",

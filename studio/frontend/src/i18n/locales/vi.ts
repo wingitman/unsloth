@@ -2933,6 +2933,10 @@ export const vi = {
           "Chạy mô hình chuyển giọng nói thành văn bản (STT) cục bộ và hoạt động ngoại tuyến. Tải xuống, nạp, rồi tự gỡ sau một thời gian không hoạt động.",
         engineCustom: "Endpoint tùy chỉnh",
         engineCustomDescription: "Gửi âm thanh đã ghi đến một máy chủ STT tương thích OpenAI trong mục Nhà cung cấp mô hình của bạn.",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "Nhà cung cấp",
         connectionDescription: "Thêm máy chủ tương thích OpenAI và khóa API (không bắt buộc) trong mục Nhà cung cấp mô hình.",
         connectionPlaceholder: "Chọn một nhà cung cấp",

@@ -2772,6 +2772,10 @@ export const de = {
           "Führt ein Spracherkennungsmodell (STT) lokal aus und funktioniert offline. Zuerst herunterladen und laden; nach einer Zeit ohne Nutzung wird es automatisch wieder entladen.",
         engineCustom: "Benutzerdefinierter Endpunkt",
         engineCustomDescription: "Sendet Audioaufnahmen an einen OpenAI-kompatiblen STT-Server aus „Modellanbieter“.",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "Anbieter",
         connectionDescription: "Fügen Sie unter Modellanbieter einen OpenAI-kompatiblen Server und optional einen API-Schlüssel hinzu.",
         connectionPlaceholder: "Anbieter auswählen",

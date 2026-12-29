@@ -2757,6 +2757,10 @@ export const ar = {
           "يشغّل نموذج تحويل الكلام إلى نص (STT) محليًا ويعمل دون اتصال. نزّله ثم حمّله، ويُفرَغ من الذاكرة بعد فترة من عدم الاستخدام.",
         engineCustom: "نقطة نهاية مخصصة",
         engineCustomDescription: "يرسل الصوت المسجّل إلى خادم STT متوافق مع OpenAI من قسم «مزودو النماذج».",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "المزوّد",
         connectionDescription: "أضف خادمًا متوافقًا مع OpenAI ومفتاح API اختياريًا في مزودو النماذج.",
         connectionPlaceholder: "اختر مزوّدًا",

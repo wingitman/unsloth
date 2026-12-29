@@ -2764,6 +2764,10 @@ export const hi = {
           "स्पीच-टू-टेक्स्ट (STT) मॉडल लोकली चलाता है और ऑफ़लाइन काम करता है। डाउनलोड करें, लोड करें; कुछ देर उपयोग न होने पर यह अनलोड हो जाता है।",
         engineCustom: "कस्टम एंडपॉइंट",
         engineCustomDescription: "रिकॉर्ड किया गया ऑडियो आपके मॉडल प्रदाता में से किसी OpenAI-संगत STT सर्वर को भेजता है।",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "प्रदाता",
         connectionDescription: "मॉडल प्रदाता में OpenAI-संगत सर्वर और वैकल्पिक API कुंजी जोड़ें।",
         connectionPlaceholder: "प्रदाता चुनें",

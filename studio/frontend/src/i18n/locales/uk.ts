@@ -2939,6 +2939,10 @@ export const uk = {
         engineCustom: "Власна кінцева точка",
         engineCustomDescription:
           "Надсилає записане аудіо на OpenAI-сумісний сервер STT із розділу «Постачальники моделей».",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "Постачальник",
         connectionDescription: "Додайте OpenAI-сумісний сервер і, за потреби, ключ API в розділі «Постачальники моделей».",
         connectionPlaceholder: "Виберіть постачальника",

@@ -2818,6 +2818,10 @@ export const he = {
           "מריץ מודל דיבור לטקסט (STT) מקומית ופועל ללא אינטרנט. מוריד, טוען, ופורק מהזיכרון לאחר חוסר פעילות.",
         engineCustom: "נקודת קצה מותאמת אישית",
         engineCustomDescription: "שולח אודיו מוקלט לשרת STT תואם OpenAI מהמקטע ״ספקי מודלים״.",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "ספק",
         connectionDescription: "הוסף שרת תואם OpenAI ומפתח API אופציונלי בלשונית ספקי מודלים.",
         connectionPlaceholder: "בחר ספק",

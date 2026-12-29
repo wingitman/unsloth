@@ -2741,6 +2741,10 @@ export const ko = {
           "음성 인식(STT) 모델을 로컬에서 실행하며 오프라인으로 동작합니다. 다운로드 후 로드하고, 일정 시간 사용하지 않으면 자동으로 해제됩니다.",
         engineCustom: "사용자 지정 엔드포인트",
         engineCustomDescription: "모델 제공업체에 등록된 OpenAI 호환 STT 서버로 녹음된 오디오를 전송합니다.",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "제공업체",
         connectionDescription: "모델 제공업체에서 OpenAI 호환 서버와 선택적 API 키를 추가하세요.",
         connectionPlaceholder: "제공업체 선택",

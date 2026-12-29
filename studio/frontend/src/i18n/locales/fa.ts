@@ -2914,6 +2914,10 @@ export const fa = {
           "یک مدل تبدیل گفتار به متن (STT) را به‌صورت محلی اجرا می‌کند و آفلاین کار می‌کند. دانلود و بارگذاری کنید؛ پس از مدتی عدم فعالیت تخلیه می‌شود.",
         engineCustom: "نقطهٔ پایانی سفارشی",
         engineCustomDescription: "صدای ضبط‌شده را به یک سرور STT سازگار با OpenAI از بخش «ارائه‌دهندگان مدل» می‌فرستد.",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "ارائه‌دهنده",
         connectionDescription: "یک سرور سازگار با OpenAI و کلید API اختیاری را در ارائه‌دهندگان مدل اضافه کنید.",
         connectionPlaceholder: "یک ارائه‌دهنده انتخاب کنید",

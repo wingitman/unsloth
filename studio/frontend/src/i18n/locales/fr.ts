@@ -2774,6 +2774,10 @@ export const fr = {
         engineCustom: "Point de terminaison personnalisé",
         engineCustomDescription:
           "Envoie l'audio enregistré à un serveur STT compatible avec OpenAI depuis Fournisseurs de modèles.",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "Fournisseur",
         connectionDescription: "Ajoutez un serveur compatible avec OpenAI et éventuellement une clé API dans Fournisseurs de modèles.",
         connectionPlaceholder: "Sélectionner un fournisseur",

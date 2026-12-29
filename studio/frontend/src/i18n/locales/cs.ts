@@ -2933,6 +2933,10 @@ export const cs = {
         engineCustom: "Vlastní koncový bod",
         engineCustomDescription:
           "Odesílá nahraný zvuk na server STT kompatibilní s OpenAI ze sekce Poskytovatelé modelů.",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "Poskytovatel",
         connectionDescription: "Server kompatibilní s OpenAI a volitelný klíč API přidejte v části Poskytovatelé modelů.",
         connectionPlaceholder: "Vyberte poskytovatele",

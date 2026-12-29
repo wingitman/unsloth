@@ -124,6 +124,11 @@ export interface VoiceSettingsState {
   sttProviderModel: string;
   setSttProviderModel: (value: string) => void;
 
+  talkOnce: boolean;
+  setTalkOnce: (enabled: boolean) => void;
+  turnSilenceMs: number;
+  setTurnSilenceMs: (ms: number) => void;
+
   /** BCP 47 tag, or "auto". */
   dictationLanguage: string;
   setDictationLanguage: (value: string) => void;
@@ -263,6 +268,11 @@ export const useVoiceSettingsStore = create<VoiceSettingsState>()(
       setSttProviderId: (sttProviderId) => set({ sttProviderId }),
       sttProviderModel: "",
       setSttProviderModel: (sttProviderModel) => set({ sttProviderModel }),
+
+      talkOnce: false,
+      setTalkOnce: (talkOnce) => set({ talkOnce }),
+      turnSilenceMs: 1500,
+      setTurnSilenceMs: (ms) => set({ turnSilenceMs: normalizeSilence(ms) }),
 
       dictationLanguage: "auto",
       setDictationLanguage: (dictationLanguage) =>
@@ -421,6 +431,8 @@ export const useVoiceSettingsStore = create<VoiceSettingsState>()(
           ...current,
           micDeviceId: asString(saved?.micDeviceId, "default"),
           dictationEngine,
+          talkOnce: saved?.talkOnce === true,
+          turnSilenceMs: normalizeSilence(saved?.turnSilenceMs),
           micTarget: saved?.micTarget === "model" ? "model" : "asr",
           sttModel,
           sttGgufVariant:
@@ -520,6 +532,10 @@ function normalizeRecentDictations(value: unknown): RecentDictation[] {
     });
   }
   return normalized;
+}
+
+function normalizeSilence(value: unknown): number {
+  return Math.round(clampNumber(value, 500, 4000, 1500) / 100) * 100;
 }
 
 function clampNumber(

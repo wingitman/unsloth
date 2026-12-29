@@ -2771,6 +2771,10 @@ export const en = {
           "Runs a speech-to-text (STT) model locally and works offline. Download, load, then unloads after inactivity.",
         engineCustom: "Custom endpoint",
         engineCustomDescription: "Sends recorded audio to an OpenAI-compatible STT server from Model providers.",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "Provider",
         connectionDescription: "Add an OpenAI-compatible server and optional API key in Model providers.",
         connectionPlaceholder: "Select a provider",

@@ -2736,6 +2736,10 @@ export const zhCN = {
           "在本地运行语音转文字（STT）模型，可离线使用。下载并加载后，闲置一段时间会自动卸载。",
         engineCustom: "自定义端点",
         engineCustomDescription: "将录制的音频发送到“模型提供商”中的 OpenAI 兼容 STT 服务器。",
+        talkOnce: "Finish a turn after silence",
+        talkOnceHint:
+          "While the microphone is on, local dictation sends one message after you pause speaking. Manual dictation stays the default.",
+        turnSilence: "Pause to finish a turn",
         connectionLabel: "提供商",
         connectionDescription: "在“模型提供商”中添加 OpenAI 兼容服务器和可选的 API 密钥。",
         connectionPlaceholder: "选择提供商",
