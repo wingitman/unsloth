@@ -2817,6 +2817,16 @@ export const he = {
           "מריץ מודל דיבור לטקסט (STT) מקומית ופועל ללא אינטרנט. מוריד, טוען, ופורק מהזיכרון לאחר חוסר פעילות.",
         engineCustom: "נקודת קצה מותאמת אישית",
         engineCustomDescription: "שולח אודיו מוקלט לשרת STT תואם OpenAI מהמקטע ״ספקי מודלים״.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "ספק",
         connectionDescription: "הוסף שרת תואם OpenAI ומפתח API אופציונלי בלשונית ספקי מודלים.",
         connectionPlaceholder: "בחר ספק",

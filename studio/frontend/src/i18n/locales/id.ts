@@ -2928,6 +2928,16 @@ export const id = {
           "Menjalankan model ucapan ke teks (STT) secara lokal dan berfungsi offline. Unduh, muat, lalu model dilepas setelah tidak aktif.",
         engineCustom: "Endpoint kustom",
         engineCustomDescription: "Mengirim audio yang direkam ke server STT yang kompatibel dengan OpenAI dari Penyedia model Anda.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Penyedia",
         connectionDescription: "Tambahkan server yang kompatibel dengan OpenAI dan kunci API opsional di Penyedia model.",
         connectionPlaceholder: "Pilih penyedia",

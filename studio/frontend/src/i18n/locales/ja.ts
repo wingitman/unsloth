@@ -2742,6 +2742,16 @@ export const ja = {
           "音声認識 (STT) モデルをローカルで実行し、オフラインでも動作します。ダウンロードして読み込むと、一定時間使わなければアンロードされます。",
         engineCustom: "カスタムエンドポイント",
         engineCustomDescription: "モデルプロバイダーに登録した OpenAI 互換 STT サーバーへ録音音声を送信します。",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "プロバイダー",
         connectionDescription: "モデルプロバイダーで OpenAI 互換サーバーと任意の API キーを追加してください。",
         connectionPlaceholder: "プロバイダーを選択",

@@ -2770,6 +2770,16 @@ export const en = {
           "Runs a speech-to-text (STT) model locally and works offline. Download, load, then unloads after inactivity.",
         engineCustom: "Custom endpoint",
         engineCustomDescription: "Sends recorded audio to an OpenAI-compatible STT server from Model providers.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Provider",
         connectionDescription: "Add an OpenAI-compatible server and optional API key in Model providers.",
         connectionPlaceholder: "Select a provider",

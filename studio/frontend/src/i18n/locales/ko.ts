@@ -2740,6 +2740,16 @@ export const ko = {
           "음성 인식(STT) 모델을 로컬에서 실행하며 오프라인으로 동작합니다. 다운로드 후 로드하고, 일정 시간 사용하지 않으면 자동으로 해제됩니다.",
         engineCustom: "사용자 지정 엔드포인트",
         engineCustomDescription: "모델 제공업체에 등록된 OpenAI 호환 STT 서버로 녹음된 오디오를 전송합니다.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "제공업체",
         connectionDescription: "모델 제공업체에서 OpenAI 호환 서버와 선택적 API 키를 추가하세요.",
         connectionPlaceholder: "제공업체 선택",

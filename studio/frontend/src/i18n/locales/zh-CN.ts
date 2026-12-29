@@ -2735,6 +2735,16 @@ export const zhCN = {
           "在本地运行语音转文字（STT）模型，可离线使用。下载并加载后，闲置一段时间会自动卸载。",
         engineCustom: "自定义端点",
         engineCustomDescription: "将录制的音频发送到“模型提供商”中的 OpenAI 兼容 STT 服务器。",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "提供商",
         connectionDescription: "在“模型提供商”中添加 OpenAI 兼容服务器和可选的 API 密钥。",
         connectionPlaceholder: "选择提供商",

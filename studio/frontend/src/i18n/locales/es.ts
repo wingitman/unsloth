@@ -2768,6 +2768,16 @@ export const es = {
         engineCustom: "Endpoint personalizado",
         engineCustomDescription:
           "Envía el audio grabado a un servidor STT compatible con OpenAI de Proveedores de modelos.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Proveedor",
         connectionDescription: "Añade un servidor compatible con OpenAI y una clave API opcional en Proveedores de modelos.",
         connectionPlaceholder: "Selecciona un proveedor",

@@ -512,6 +512,12 @@ export function VoiceTab() {
   const micDeviceId = useVoiceSettingsStore((s) => s.micDeviceId);
   const setMicDeviceId = useVoiceSettingsStore((s) => s.setMicDeviceId);
   const dictationEngine = useVoiceSettingsStore((s) => s.dictationEngine);
+  const activationMode = useVoiceSettingsStore((s) => s.activationMode);
+  const setActivationMode = useVoiceSettingsStore((s) => s.setActivationMode);
+  const wakePhrases = useVoiceSettingsStore((s) => s.wakePhrases);
+  const setWakePhrases = useVoiceSettingsStore((s) => s.setWakePhrases);
+  const idleMs = useVoiceSettingsStore((s) => s.idleMs);
+  const setIdleMs = useVoiceSettingsStore((s) => s.setIdleMs);
   const micTarget = useVoiceSettingsStore((s) => s.micTarget);
   const setMicTarget = useVoiceSettingsStore((s) => s.setMicTarget);
   const modelHearsAudio = useChatRuntimeStore(
@@ -1654,6 +1660,80 @@ export function VoiceTab() {
             </Select>
           </SettingsRow>
         ) : null}
+
+        <SettingsRow
+          label={t("settings.voice.dictation.activationMode")}
+          description={t("settings.voice.dictation.activationModeHint")}
+        >
+          <Select
+            value={activationMode}
+            onValueChange={(value) =>
+              setActivationMode(
+                value === "wake-only" || value === "hybrid"
+                  ? value
+                  : "continuous",
+              )
+            }
+          >
+            <SelectTrigger
+              aria-label={t("settings.voice.dictation.activationMode")}
+              className="min-w-48"
+              size="sm"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="continuous">
+                {t("settings.voice.dictation.continuousMode")}
+              </SelectItem>
+              <SelectItem value="wake-only">
+                {t("settings.voice.dictation.wakeOnlyMode")}
+              </SelectItem>
+              <SelectItem value="hybrid">
+                {t("settings.voice.dictation.hybridMode")}
+              </SelectItem>
+            </SelectContent>
+          </Select>
+        </SettingsRow>
+
+        {activationMode !== "continuous" && (
+          <SettingsRow
+            label={t("settings.voice.dictation.wakePhrases")}
+            description={t("settings.voice.dictation.wakePhrasesHint")}
+          >
+            <Input
+              aria-label={t("settings.voice.dictation.wakePhrases")}
+              className="w-56"
+              value={wakePhrases.join(", ")}
+              onChange={(event) =>
+                setWakePhrases(
+                  event.target.value
+                    .split(",")
+                    .map((phrase) => phrase.trim())
+                    .filter(Boolean),
+                )
+              }
+            />
+          </SettingsRow>
+        )}
+
+        {activationMode === "hybrid" && (
+          <SettingsRow
+            label={t("settings.voice.dictation.idleLabel")}
+            description={`${Math.round(idleMs / 1000)} s`}
+          >
+            <Slider
+              aria-label={t("settings.voice.dictation.idleLabel")}
+              thumbValueText={(ms) => `${Math.round(ms / 1000)} s`}
+              className="w-48"
+              value={[idleMs]}
+              min={5_000}
+              max={600_000}
+              step={5_000}
+              onValueChange={([ms]) => ms !== undefined && setIdleMs(ms)}
+            />
+          </SettingsRow>
+        )}
 
         <SettingsRow
           label={t("settings.voice.dictation.microphoneLabel")}

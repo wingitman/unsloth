@@ -2944,6 +2944,16 @@ export const pl = {
         engineCustom: "Niestandardowy punkt końcowy",
         engineCustomDescription:
           "Wysyła nagrany dźwięk do serwera STT zgodnego z OpenAI z sekcji Dostawcy modeli.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Dostawca",
         connectionDescription: "Dodaj serwer zgodny z OpenAI i opcjonalny klucz API w sekcji Dostawcy modeli.",
         connectionPlaceholder: "Wybierz dostawcę",

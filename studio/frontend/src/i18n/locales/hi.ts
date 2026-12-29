@@ -2763,6 +2763,16 @@ export const hi = {
           "स्पीच-टू-टेक्स्ट (STT) मॉडल लोकली चलाता है और ऑफ़लाइन काम करता है। डाउनलोड करें, लोड करें; कुछ देर उपयोग न होने पर यह अनलोड हो जाता है।",
         engineCustom: "कस्टम एंडपॉइंट",
         engineCustomDescription: "रिकॉर्ड किया गया ऑडियो आपके मॉडल प्रदाता में से किसी OpenAI-संगत STT सर्वर को भेजता है।",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "प्रदाता",
         connectionDescription: "मॉडल प्रदाता में OpenAI-संगत सर्वर और वैकल्पिक API कुंजी जोड़ें।",
         connectionPlaceholder: "प्रदाता चुनें",

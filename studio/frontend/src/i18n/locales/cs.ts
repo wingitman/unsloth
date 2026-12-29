@@ -2932,6 +2932,16 @@ export const cs = {
         engineCustom: "Vlastní koncový bod",
         engineCustomDescription:
           "Odesílá nahraný zvuk na server STT kompatibilní s OpenAI ze sekce Poskytovatelé modelů.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Poskytovatel",
         connectionDescription: "Server kompatibilní s OpenAI a volitelný klíč API přidejte v části Poskytovatelé modelů.",
         connectionPlaceholder: "Vyberte poskytovatele",

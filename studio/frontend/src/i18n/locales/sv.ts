@@ -2865,6 +2865,16 @@ export const sv = {
           "Kör en tal-till-text-modell (STT) lokalt och fungerar offline. Hämtar, läser in och avlastar sedan efter inaktivitet.",
         engineCustom: "Anpassad slutpunkt",
         engineCustomDescription: "Skickar inspelat ljud till en OpenAI-kompatibel STT-server från Modelleverantörer.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Leverantör",
         connectionDescription: "Lägg till en OpenAI-kompatibel server och valfri API-nyckel under Modelleverantörer.",
         connectionPlaceholder: "Välj en leverantör",

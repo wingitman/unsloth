@@ -2837,6 +2837,16 @@ export const th = {
           "รันโมเดลแปลงเสียงพูดเป็นข้อความ (STT) ภายในเครื่องและทำงานแบบออฟไลน์ได้ ดาวน์โหลด โหลด แล้วยกเลิกการโหลดเมื่อไม่มีการใช้งาน",
         engineCustom: "เอนด์พอยต์แบบกำหนดเอง",
         engineCustomDescription: "ส่งเสียงที่อัดไว้ไปยังเซิร์ฟเวอร์ STT ที่เข้ากันได้กับ OpenAI จากผู้ให้บริการโมเดลของคุณ",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "ผู้ให้บริการ",
         connectionDescription: "เพิ่มเซิร์ฟเวอร์ที่เข้ากันได้กับ OpenAI และคีย์ API (ไม่บังคับ) ในผู้ให้บริการโมเดล",
         connectionPlaceholder: "เลือกผู้ให้บริการ",

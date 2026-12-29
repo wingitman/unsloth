@@ -2922,6 +2922,16 @@ export const tr = {
           "Bir konuşmayı metne dönüştürme (STT) modelini yerel olarak çalıştırır ve çevrimdışı çalışır. İndirin, yükleyin; işlem yapılmadığında bellekten kaldırılır.",
         engineCustom: "Özel uç nokta",
         engineCustomDescription: "Kaydedilen sesi Model sağlayıcıları bölümündeki OpenAI uyumlu bir STT sunucusuna gönderir.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Sağlayıcı",
         connectionDescription: "Model sağlayıcıları bölümünde OpenAI uyumlu bir sunucu ve isteğe bağlı bir API anahtarı ekleyin.",
         connectionPlaceholder: "Bir sağlayıcı seçin",

@@ -2756,6 +2756,16 @@ export const ar = {
           "يشغّل نموذج تحويل الكلام إلى نص (STT) محليًا ويعمل دون اتصال. نزّله ثم حمّله، ويُفرَغ من الذاكرة بعد فترة من عدم الاستخدام.",
         engineCustom: "نقطة نهاية مخصصة",
         engineCustomDescription: "يرسل الصوت المسجّل إلى خادم STT متوافق مع OpenAI من قسم «مزودو النماذج».",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "المزوّد",
         connectionDescription: "أضف خادمًا متوافقًا مع OpenAI ومفتاح API اختياريًا في مزودو النماذج.",
         connectionPlaceholder: "اختر مزوّدًا",

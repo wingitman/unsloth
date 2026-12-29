@@ -2763,6 +2763,16 @@ export const ru = {
         engineCustom: "Пользовательский эндпоинт",
         engineCustomDescription:
           "Отправляет записанный звук на OpenAI-совместимый сервер STT из раздела «Поставщики моделей».",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Поставщик",
         connectionDescription: "Добавьте OpenAI-совместимый сервер и при необходимости ключ API в разделе «Поставщики моделей».",
         connectionPlaceholder: "Выберите поставщика",

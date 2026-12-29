@@ -2771,6 +2771,16 @@ export const de = {
           "Führt ein Spracherkennungsmodell (STT) lokal aus und funktioniert offline. Zuerst herunterladen und laden; nach einer Zeit ohne Nutzung wird es automatisch wieder entladen.",
         engineCustom: "Benutzerdefinierter Endpunkt",
         engineCustomDescription: "Sendet Audioaufnahmen an einen OpenAI-kompatiblen STT-Server aus „Modellanbieter“.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Anbieter",
         connectionDescription: "Fügen Sie unter Modellanbieter einen OpenAI-kompatiblen Server und optional einen API-Schlüssel hinzu.",
         connectionPlaceholder: "Anbieter auswählen",

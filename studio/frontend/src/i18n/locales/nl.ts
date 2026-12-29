@@ -2948,6 +2948,16 @@ export const nl = {
         engineCustom: "Aangepast eindpunt",
         engineCustomDescription:
           "Stuurt opgenomen audio naar een OpenAI-compatibele STT-server uit Modelaanbieders.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Aanbieder",
         connectionDescription: "Voeg in Modelaanbieders een OpenAI-compatibele server en een optionele API-sleutel toe.",
         connectionPlaceholder: "Selecteer een aanbieder",

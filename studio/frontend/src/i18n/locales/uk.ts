@@ -2938,6 +2938,16 @@ export const uk = {
         engineCustom: "Власна кінцева точка",
         engineCustomDescription:
           "Надсилає записане аудіо на OpenAI-сумісний сервер STT із розділу «Постачальники моделей».",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Постачальник",
         connectionDescription: "Додайте OpenAI-сумісний сервер і, за потреби, ключ API в розділі «Постачальники моделей».",
         connectionPlaceholder: "Виберіть постачальника",

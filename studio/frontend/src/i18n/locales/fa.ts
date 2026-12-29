@@ -2913,6 +2913,16 @@ export const fa = {
           "یک مدل تبدیل گفتار به متن (STT) را به‌صورت محلی اجرا می‌کند و آفلاین کار می‌کند. دانلود و بارگذاری کنید؛ پس از مدتی عدم فعالیت تخلیه می‌شود.",
         engineCustom: "نقطهٔ پایانی سفارشی",
         engineCustomDescription: "صدای ضبط‌شده را به یک سرور STT سازگار با OpenAI از بخش «ارائه‌دهندگان مدل» می‌فرستد.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "ارائه‌دهنده",
         connectionDescription: "یک سرور سازگار با OpenAI و کلید API اختیاری را در ارائه‌دهندگان مدل اضافه کنید.",
         connectionPlaceholder: "یک ارائه‌دهنده انتخاب کنید",

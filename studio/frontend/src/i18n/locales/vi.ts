@@ -2932,6 +2932,16 @@ export const vi = {
           "Chạy mô hình chuyển giọng nói thành văn bản (STT) cục bộ và hoạt động ngoại tuyến. Tải xuống, nạp, rồi tự gỡ sau một thời gian không hoạt động.",
         engineCustom: "Endpoint tùy chỉnh",
         engineCustomDescription: "Gửi âm thanh đã ghi đến một máy chủ STT tương thích OpenAI trong mục Nhà cung cấp mô hình của bạn.",
+        activationMode: "Activation",
+        activationModeHint:
+          "How the voice loop recognises a turn. Wake phrases are stripped from the sent message.",
+        continuousMode: "Always listening",
+        wakeOnlyMode: "Wake phrase only",
+        hybridMode: "Hybrid",
+        wakePhrases: "Wake phrases",
+        wakePhrasesHint:
+          "Comma-separated phrases that open a turn. Defaults to Hey Sloth and Sloth.",
+        idleLabel: "Wake window",
         connectionLabel: "Nhà cung cấp",
         connectionDescription: "Thêm máy chủ tương thích OpenAI và khóa API (không bắt buộc) trong mục Nhà cung cấp mô hình.",
         connectionPlaceholder: "Chọn một nhà cung cấp",
