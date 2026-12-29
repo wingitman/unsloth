@@ -5417,6 +5417,7 @@ const Composer: FC<{
   }, []);
 
   const sendAfterDictationRef = useRef(false);
+  const voiceTurnRef = useRef(false);
   const heldTextRef = useRef<string | null>(null);
 
   const cancelQueuedSend = useCallback(() => {
@@ -5957,7 +5958,8 @@ const Composer: FC<{
       toast.info(translate("settings.voice.dictation.pausedAway"));
     };
   }, [chatActive, composerIdentity]);
-  const sendAfterDictation = useCallback(() => {
+  const sendAfterDictation = useCallback((options?: { voice?: boolean }) => {
+    voiceTurnRef.current = options?.voice === true;
     sendAfterDictationRef.current = true;
     dictationComposerRef.current = composerIdentity;
     aui.composer().stopDictation();
@@ -5983,7 +5985,9 @@ const Composer: FC<{
   useEffect(() => {
     if ((!talkOnce && !continuousVoice) || !isDictating) return;
     const session = dictationFor(composerIdentity);
-    return session?.armTurnEnd?.(() => sendAfterDictation(), turnSilenceMs);
+    return session?.armTurnEnd?.(() => {
+      sendAfterDictation({ voice: true });
+    }, turnSilenceMs);
   }, [
     talkOnce,
     continuousVoice,
@@ -6119,26 +6123,32 @@ const Composer: FC<{
       heldTextRef.current = null;
       return;
     }
-    const base = dictationBaseTextRef.current ?? "";
-    const produced = text.startsWith(base) ? text.slice(base.length) : text;
-    const decision = voiceGateRef.current.evaluate(produced.trim(), Date.now());
-    if (decision.kind !== "accept") {
-      sendAfterDictationRef.current = false;
-      heldTextRef.current = null;
-      aui.composer().setText(base);
-      if (
-        decision.kind === "armed" ||
-        continuousVoice ||
-        activationMode !== "continuous"
-      ) {
-        window.setTimeout(() => {
-          if (!dictationRecording()) startDictation();
-        }, 0);
+    let sendText = text;
+    if (voiceTurnRef.current) {
+      const base = dictationBaseTextRef.current ?? "";
+      const produced = text.startsWith(base) ? text.slice(base.length) : text;
+      const decision = voiceGateRef.current.evaluate(
+        produced.trim(),
+        Date.now(),
+      );
+      if (decision.kind !== "accept") {
+        sendAfterDictationRef.current = false;
+        heldTextRef.current = null;
+        aui.composer().setText(base);
+        if (
+          decision.kind === "armed" ||
+          continuousVoice ||
+          activationMode !== "continuous"
+        ) {
+          window.setTimeout(() => {
+            if (!dictationRecording()) startDictation();
+          }, 0);
+        }
+        return;
       }
-      return;
+      sendText = appendTranscript(base, decision.text);
+      if (sendText !== text) aui.composer().setText(sendText);
     }
-    const sendText = appendTranscript(base, decision.text);
-    if (sendText !== text) aui.composer().setText(sendText);
     if (dictationBlocked) {
       // The hold lasts only for the transcript it was pressed for; an edit hands control back.
       if (heldTextRef.current === null) {
