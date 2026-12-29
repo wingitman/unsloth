@@ -6094,16 +6094,23 @@ const Composer: FC<{
     wasDictatingRef.current = false;
     if (!sendAfterDictationRef.current) return;
     const text = composerText;
+    const producedTranscript = dictationProducedTranscript();
+    const producedClip = clipStillAttached(
+      dictationProducedClip(),
+      aui.composer().getState().attachments,
+    );
+    if (!dictationFailed() && !producedTranscript && !producedClip) {
+      // A voice turn ends before the final segment is transcribed: keep the
+      // pending send and let the next composerText change resolve it.
+      return;
+    }
     const sendable =
       !dictationFailed() &&
       shouldSubmitDictation({
         originComposer: dictationComposerRef.current,
         currentComposer: composerIdentity,
-        producedTranscript: dictationProducedTranscript(),
-        producedClip: clipStillAttached(
-          dictationProducedClip(),
-          aui.composer().getState().attachments,
-        ),
+        producedTranscript,
+        producedClip,
         baseText: dictationBaseTextRef.current,
         text,
       });
